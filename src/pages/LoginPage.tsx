@@ -31,7 +31,7 @@ export function LoginPage({
 
     setError("");
     login(nextRole, remember);
-    navigate(setRoute(role), { replace: true });
+    navigate(setRoute(nextRole), { replace: true });
   };
   function setRoute(role: User | null) {
     return role === "admin" ? "/admin" : "/student/tests";
