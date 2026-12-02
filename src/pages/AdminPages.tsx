@@ -1,12 +1,13 @@
-export function AdminMainPage() {
+export function AdminMainPage({ logout }: { logout: () => void }) {
   return (
     <main>
       <h1>Личный кабинет администратора</h1>
       <p>Страница находится в разработке.</p>
+      <button onClick={logout}>Выйти</button>
     </main>
   );
 }
-export function AdminTestsPAge() {
+export function AdminTestsPage() {
   return (
     <main>
       <h1>управление тестированиями</h1>

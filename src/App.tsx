@@ -6,7 +6,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { AdminLayout } from "./components/Layouts/AdminLayout";
 import {
   AdminMainPage,
-  AdminTestsPAge,
+  AdminTestsPage,
   AdminUsersPage,
 } from "./pages/AdminPages";
 import { TestsPage } from "./pages/TestsPage";
@@ -49,8 +49,8 @@ function App() {
         />
         <Route element={<ProtectedRoute role={user} allow="admin" />}>
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminMainPage />} />
-            <Route path="tests" element={<AdminTestsPAge />} />
+            <Route index element={<AdminMainPage logout={logout} />} />
+            <Route path="tests" element={<AdminTestsPage />} />
             <Route path="users" element={<AdminUsersPage />} />
           </Route>
         </Route>
@@ -59,7 +59,7 @@ function App() {
             <Route path="tests" element={<TestsPage />} />
             <Route path="tests/:testId" element={<TestPage />} />
             <Route path="stats" element={<StatisticsPage />} />
-            <Route path="profile" element={<ProfilePage />} />
+            <Route path="profile" element={<ProfilePage logout={logout} />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

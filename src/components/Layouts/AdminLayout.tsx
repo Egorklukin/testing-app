@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import styled from "@emotion/styled";
 
 const Container = styled.div`
@@ -58,15 +58,21 @@ export function AdminLayout() {
       <NavContainer>
         <Title>Панель администратора</Title>
         <RoutesContainer>
-          <RouteContainer>
-            <RouteTitle>Личный кабинет</RouteTitle>
-          </RouteContainer>
-          <RouteContainer>
-            <RouteTitle>Управление тестами</RouteTitle>
-          </RouteContainer>
-          <RouteContainer>
-            <RouteTitle>Управление пользователями</RouteTitle>
-          </RouteContainer>
+          <NavLink to="/admin">
+            <RouteContainer>
+              <RouteTitle>Личный кабинет</RouteTitle>
+            </RouteContainer>
+          </NavLink>
+          <NavLink to="/admin/tests">
+            <RouteContainer>
+              <RouteTitle>Управление тестами</RouteTitle>
+            </RouteContainer>
+          </NavLink>
+          <NavLink to="/admin/users">
+            <RouteContainer>
+              <RouteTitle>Управление пользователями</RouteTitle>
+            </RouteContainer>
+          </NavLink>
         </RoutesContainer>
       </NavContainer>
       <main>
