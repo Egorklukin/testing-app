@@ -1,4 +1,7 @@
-export function AdminMainPage({ logout }: { logout: () => void }) {
+import { useAuth } from "../hooks/useAuth";
+
+export function AdminMainPage() {
+  const { logout } = useAuth();
   return (
     <main>
       <h1>Личный кабинет администратора</h1>

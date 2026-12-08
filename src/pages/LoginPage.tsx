@@ -1,17 +1,12 @@
-import { useState, type HtmlHTMLAttributes } from "react";
+import { useContext, useState, type HtmlHTMLAttributes } from "react";
 import { Navigate, replace, useNavigate } from "react-router";
 import type { User } from "../utils/types";
-
-export function LoginPage({
-  role,
-  login,
-}: {
-  role: User | null;
-  login(role: User, remember: boolean): void;
-}) {
+import { useAuth } from "../hooks/useAuth";
+export function LoginPage() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
+  const { login, logout } = useAuth();
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
