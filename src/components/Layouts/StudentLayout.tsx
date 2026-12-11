@@ -9,18 +9,7 @@ import styled from "@emotion/styled";
 import { useTheme } from "../../hooks/useTheme";
 import type { Theme } from "../../context/ThemeContext";
 
-type Palette = {
-  pageBg: string;
-  sidebarBg: string;
-  textColor: string;
-  navActiveBg: string;
-  logoColor: string;
-  buttonBg: string;
-  buttonColor: string;
-  buttonBorder: string;
-};
-
-const palettes: Record<Theme, Palette> = {
+const palettes = {
   light: {
     pageBg: "#ffffff",
     sidebarBg: "#f4f9ff",

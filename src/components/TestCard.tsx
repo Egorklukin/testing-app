@@ -2,16 +2,8 @@ import styled from "@emotion/styled";
 import type { TestItem, TestStatus } from "../utils/types";
 import { useNavigate } from "react-router";
 import { useTheme } from "../hooks/useTheme";
-import type { Theme } from "../context/ThemeContext";
 
-type Palette = {
-  cardBg: string;
-  titleColor: string;
-  descriptionColor: string;
-  borderColor: string;
-};
-
-const palettes: Record<Theme, Palette> = {
+const palettes = {
   light: {
     cardBg: "#ffffff",
     titleColor: "#000000",
