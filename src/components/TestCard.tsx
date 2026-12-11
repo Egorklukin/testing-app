@@ -18,28 +18,28 @@ const palettes = {
   },
 };
 
-const Card = styled.div<{ $bg: string; $borderColor: string }>`
+const Card = styled.div<{ bg: string; borderColor: string }>`
   display: flex;
   flex-direction: column;
-  border: 1px solid ${({ $borderColor }) => $borderColor};
+  border: 1px solid ${({ borderColor }) => borderColor};
   border-radius: 12px;
   padding: 15px;
   gap: 10px;
-  background-color: ${({ $bg }) => $bg};
+  background-color: ${({ bg }) => bg};
 `;
 
-const Title = styled.h1<{ $color: string }>`
+const Title = styled.h1<{ color: string }>`
   font-weight: 600;
   font-size: 22px;
-  color: ${({ $color }) => $color};
+  color: ${({ color }) => color};
   margin: 0;
 `;
 
-const Description = styled.p<{ $color: string }>`
+const Description = styled.p<{ color: string }>`
   font-weight: 400;
   font-size: 12px;
   line-height: 200%;
-  color: ${({ $color }) => $color};
+  color: ${({ color }) => color};
   margin: 0;
 `;
 
@@ -106,7 +106,7 @@ export function TestCard({ test }: { test: TestItem }) {
   const colors = palettes[theme];
 
   const handleButton = () => {
-    navigate(`/student/tests/${test.id}`);
+    navigate(`/student/tests/{test.id}`);
   };
   function getTextButton(status: TestStatus) {
     const texts = {
@@ -118,9 +118,9 @@ export function TestCard({ test }: { test: TestItem }) {
   }
 
   return (
-    <Card $bg={colors.cardBg} $borderColor={colors.borderColor}>
-      <Title $color={colors.titleColor}>{test.title}</Title>
-      <Description $color={colors.descriptionColor}>
+    <Card bg={colors.cardBg} borderColor={colors.borderColor}>
+      <Title color={colors.titleColor}>{test.title}</Title>
+      <Description color={colors.descriptionColor}>
         {test.description}
       </Description>
       <TagsContainer>

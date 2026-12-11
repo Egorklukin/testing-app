@@ -32,18 +32,18 @@ const palettes = {
   },
 };
 
-const Container = styled.div<{ $bg: string; $color: string }>`
+const Container = styled.div<{ bg: string; color: string }>`
   min-height: 100vh;
   display: flex;
-  background-color: ${({ $bg }) => $bg};
-  color: ${({ $color }) => $color};
+  background-color: ${({ bg }) => bg};
+  color: ${({ color }) => color};
 
   @media (max-width: 600px) {
     flex-direction: column;
   }
 `;
 
-const NavContainer = styled.div<{ $bg: string }>`
+const NavContainer = styled.div<{ bg: string }>`
   display: flex;
   flex-direction: column;
   margin: 30px 16px;
@@ -51,7 +51,7 @@ const NavContainer = styled.div<{ $bg: string }>`
   width: 240px;
   flex-shrink: 0;
   min-height: 100vh;
-  background-color: ${({ $bg }) => $bg};
+  background-color: ${({ bg }) => bg};
   border-radius: 16px;
   padding: 16px 12px;
 
@@ -67,16 +67,16 @@ const Logo = styled.div<{ $color: string }>`
 `;
 
 const ThemeIcon = styled.button<{
-  $bg: string;
-  $color: string;
-  $border: string;
+  bg: string;
+  color: string;
+  border: string;
 }>`
   cursor: pointer;
-  border: 1px solid ${({ $border }) => $border};
+  border: 1px solid ${({ border }) => border};
   border-radius: 10px;
   padding: 10px 12px;
-  background-color: ${({ $bg }) => $bg};
-  color: ${({ $color }) => $color};
+  background-color: ${({ bg }) => bg};
+  color: ${({ color }) => color};
   font-size: 14px;
   font-weight: 500;
   transition: background-color 0.2s ease;
@@ -138,15 +138,15 @@ export function StudentLayout() {
   };
 
   return (
-    <Container $bg={colors.pageBg} $color={colors.textColor}>
-      <NavContainer $bg={colors.sidebarBg}>
+    <Container bg={colors.pageBg} color={colors.textColor}>
+      <NavContainer bg={colors.sidebarBg}>
         <Logo $color={colors.logoColor}>
           <LogoIcon w={163} h={23} />
         </Logo>
         <ThemeIcon
-          $bg={colors.buttonBg}
-          $color={colors.buttonColor}
-          $border={colors.buttonBorder}
+          bg={colors.buttonBg}
+          color={colors.buttonColor}
+          border={colors.buttonBorder}
           onClick={() => toggleTheme()}
         >
           {getTheme(theme)}
