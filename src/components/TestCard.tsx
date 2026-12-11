@@ -1,30 +1,62 @@
 import styled from "@emotion/styled";
 import type { TestItem, TestStatus } from "../utils/types";
 import { useNavigate } from "react-router";
+import { useTheme } from "../hooks/useTheme";
+import type { Theme } from "../context/ThemeContext";
 
-const Card = styled.div`
+type Palette = {
+  cardBg: string; // фон карточки
+  titleColor: string; // цвет заголовка
+  descriptionColor: string; // цвет описания
+  borderColor: string; // цвет границы
+};
+
+const palettes: Record<Theme, Palette> = {
+  light: {
+    cardBg: "#ffffff",
+    titleColor: "#000000",
+    descriptionColor: "#000000",
+    borderColor: "#dde2e4",
+  },
+  dark: {
+    cardBg: "#1c212b",
+    titleColor: "#f2f4f7",
+    descriptionColor: "#c7cdd6",
+    borderColor: "#2e3642",
+  },
+};
+
+const Card = styled.div<{ $bg: string; $borderColor: string }>`
   display: flex;
   flex-direction: column;
-  border: 1px solid #dde2e4;
+  border: 1px solid ${({ $borderColor }) => $borderColor};
   border-radius: 12px;
   padding: 15px;
   gap: 10px;
+  background-color: ${({ $bg }) => $bg};
 `;
 
-const Title = styled.h1`
+const Title = styled.h1<{ $color: string }>`
   font-weight: 600;
   font-size: 22px;
+  color: ${({ $color }) => $color};
+  margin: 0;
 `;
-const Description = styled.p`
+
+const Description = styled.p<{ $color: string }>`
   font-weight: 400;
   font-size: 12px;
   line-height: 200%;
+  color: ${({ $color }) => $color};
+  margin: 0;
 `;
+
 const TagsContainer = styled.div`
   display: flex;
   flex-direction: row;
   gap: 5px;
 `;
+
 const Tag = styled.div`
   border: 2px solid #f4f9ff;
   border-radius: 10px;
@@ -37,11 +69,13 @@ const Tag = styled.div`
   white-space: nowrap;
   width: fit-content;
 `;
+
 const Content = styled.div`
   display: flex;
   flex-direction: row;
   gap: 5px;
 `;
+
 const Deadline = styled.div`
   display: flex;
   flex-direction: row;
@@ -56,6 +90,7 @@ const Deadline = styled.div`
   line-height: 100%;
   letter-spacing: -0.01em;
 `;
+
 const Timer = styled.div`
   display: flex;
   flex-direction: row;
@@ -74,7 +109,9 @@ const Timer = styled.div`
 const Button = styled.button``;
 
 export function TestCard({ test }: { test: TestItem }) {
+  const { theme } = useTheme();
   const navigate = useNavigate();
+  const colors = palettes[theme];
 
   const handleButton = () => {
     navigate(`/student/tests/${test.id}`);
@@ -89,9 +126,11 @@ export function TestCard({ test }: { test: TestItem }) {
   }
 
   return (
-    <Card>
-      <Title>{test.title}</Title>
-      <Description>{test.description}</Description>
+    <Card $bg={colors.cardBg} $borderColor={colors.borderColor}>
+      <Title $color={colors.titleColor}>{test.title}</Title>
+      <Description $color={colors.descriptionColor}>
+        {test.description}
+      </Description>
       <TagsContainer>
         {test.tags.map((tag) => (
           <Tag>{tag}</Tag>
