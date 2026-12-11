@@ -6,6 +6,8 @@ import {
   TestsIcon,
 } from "C:/Users/kluki/test/src/assets/icons.tsx";
 import styled from "@emotion/styled";
+import { useTheme } from "../../hooks/useTheme";
+import type { Theme } from "../../context/ThemeContext";
 
 const Container = styled.div`
   min-height: 100vh;
@@ -33,6 +35,8 @@ const NavContainer = styled.div`
 const Logo = styled.div`
   color: #0e73f6;
 `;
+
+const ThemeIcon = styled.button``;
 
 const RoutesContainer = styled.div`
   display: flex;
@@ -69,12 +73,21 @@ const Main = styled.main`
   padding: 26px 36px;
 `;
 export function StudentLayout() {
+  const { toggleTheme, theme } = useTheme();
+  const getTheme = (theme: Theme) => {
+    const themes = {
+      light: "Светлая",
+      dark: "Темная",
+    };
+    return themes[theme];
+  };
   return (
     <Container>
       <NavContainer>
         <Logo>
           <LogoIcon w={163} h={23} />
         </Logo>
+        <ThemeIcon onClick={() => toggleTheme()}>{getTheme(theme)}</ThemeIcon>
         <RoutesContainer>
           <StyledNavLink to="/student/tests">
             {({ isActive }) => (

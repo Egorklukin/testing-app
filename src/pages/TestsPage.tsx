@@ -1,31 +1,32 @@
 import styled from "@emotion/styled";
-import { NavLink } from "react-router";
+import { TestCard } from "../components/TestCard";
+import { tests } from "../data/tests";
 
 export function TestsPage() {
-  const tests = [
-    { id: 1, name: "rust", text: "Lorem ipsum dolor sit." },
-    { id: 2, name: "C+", text: "Что такое визуальный баланс?" },
-    { id: 3, name: "Ruby", text: "123" },
-    { id: 4, name: "F#", text: "" },
-  ];
-
   const PageTitle = styled.h1`
     color: #0e73f6;
     font-weight: 700;
     font-size: 36px;
     margin: 0;
   `;
+  const Cards = styled.div`
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  `;
 
   return (
     <section>
       <PageTitle>Тестирования</PageTitle>
-      <ul>
+      <Cards>
         {tests.map((t) => (
-          <NavLink to={`${t.id}`}>
-            <li>Тест №{t.id}</li>
-          </NavLink>
+          <TestCard test={t} key={t.id} />
         ))}
-      </ul>
+      </Cards>
     </section>
   );
 }
