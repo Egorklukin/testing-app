@@ -5,10 +5,10 @@ import { useTheme } from "../hooks/useTheme";
 import type { Theme } from "../context/ThemeContext";
 
 type Palette = {
-  cardBg: string; // фон карточки
-  titleColor: string; // цвет заголовка
-  descriptionColor: string; // цвет описания
-  borderColor: string; // цвет границы
+  cardBg: string;
+  titleColor: string;
+  descriptionColor: string;
+  borderColor: string;
 };
 
 const palettes: Record<Theme, Palette> = {

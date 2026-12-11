@@ -10,12 +10,12 @@ import { useTheme } from "../../hooks/useTheme";
 import type { Theme } from "../../context/ThemeContext";
 
 type Palette = {
-  pageBg: string; // фон основной области
-  sidebarBg: string; // фон боковой панели
-  textColor: string; // цвет основного текста
-  navActiveBg: string; // подсветка активного пункта меню
+  pageBg: string;
+  sidebarBg: string;
+  textColor: string;
+  navActiveBg: string;
   logoColor: string;
-  buttonBg: string; // оформление кнопки переключения
+  buttonBg: string;
   buttonColor: string;
   buttonBorder: string;
 };
