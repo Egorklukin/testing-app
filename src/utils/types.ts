@@ -30,6 +30,7 @@ export type Question = {
   description?: string;
   points: number;
   options?: QuestionOption[];
+  correctAnswers: string[];
 };
 
 export type TestRun = {
@@ -37,4 +38,16 @@ export type TestRun = {
   title: string;
   description: string;
   questions: Question[];
+};
+
+export type TestHeaderProps = {
+  title: string;
+  description: string;
+};
+
+export type TestFormProps = { questions: Question[] };
+export type QuestionListProps = { questions: Question[] };
+export type QuestionCardProps = {
+  question: Question;
+  number: number;
 };

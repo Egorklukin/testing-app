@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
-import type { TestItem, TestStatus } from "../utils/types";
+import type { TestItem, TestStatus } from "../../utils/types";
+import { useTheme } from "../../hooks/useTheme";
 import { useNavigate } from "react-router";
-import { useTheme } from "../hooks/useTheme";
 
 const palettes = {
   light: {
@@ -180,7 +180,8 @@ const Button = styled.div<{
   position: absolute;
   right: 15px;
   bottom: 15px;
-  cursor: pointer;
+  cursor: ${({ status }) =>
+    status === "completed" ? "not-allowed" : "pointer"};
 `;
 
 export function TestCard({ test }: { test: TestItem }) {
@@ -189,7 +190,7 @@ export function TestCard({ test }: { test: TestItem }) {
   const colors = palettes[theme];
 
   const handleButton = () => {
-    navigate(`/student/tests/{test.id}`);
+    navigate(`/student/tests/${test.id}`);
   };
   function getTextButton(status: TestStatus) {
     const texts = {
@@ -211,8 +212,8 @@ export function TestCard({ test }: { test: TestItem }) {
         >
           <path
             d="M4 8.00002L6.82843 10.8284L12.4847 5.17157"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             stroke="white"
           />
         </svg>
@@ -228,10 +229,10 @@ export function TestCard({ test }: { test: TestItem }) {
         >
           <path
             d="M5 8H2.5V10.5M7 4H9.5V1.5M2.2915 4.5017C2.57185 3.80783 3.04122 3.20652 3.64628 2.76611C4.25133 2.32571 4.96843 2.06376 5.71488 2.01025C6.46133 1.95675 7.20737 2.1137 7.86905 2.46331C8.53074 2.81291 9.08061 3.34127 9.45706 3.98806M9.70877 7.49854C9.42843 8.19241 8.95906 8.79372 8.354 9.23412C7.74895 9.67453 7.03258 9.93614 6.28613 9.98965C5.53968 10.0432 4.79303 9.88623 4.13135 9.53662C3.46966 9.18702 2.91941 8.65876 2.54297 8.01196"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             stroke={colors.titleColor}
-            stroke-opacity="0.5"
+            strokeOpacity="0.5"
           />
         </svg>
       );

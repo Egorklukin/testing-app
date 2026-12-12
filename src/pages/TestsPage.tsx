@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
-import { TestCard } from "../components/TestCard";
 import { tests } from "../data/tests";
+import { TestCard } from "../components/test/TestCard";
 
 export function TestsPage() {
   const PageTitle = styled.h1`
@@ -18,6 +18,7 @@ export function TestsPage() {
       grid-template-columns: repeat(2, 1fr);
     }
     overflow-x: clip;
+    margin-top: 10px;
   `;
 
   return (
