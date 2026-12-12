@@ -434,7 +434,7 @@ const questionsByTest: Record<number, Question[]> = {
     {
       id: "q2",
       type: "multiple",
-      points: 3,
+      points: 21,
       correctAnswers: ["1", "2", "4"],
       title: "Какие свойства применяются к flex-контейнеру?",
       options: [

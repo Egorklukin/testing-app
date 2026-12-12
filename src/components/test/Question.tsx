@@ -10,10 +10,19 @@ const Card = styled.section`
   box-shadow: 0 1px 2px #11131806;
 
   h2 {
-    margin: 25px 0 14px;
-    font-size: 21px;
-    line-height: 1.4;
+    margin: 25px 0 12px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 140%;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    padding: 14px;
+
+    h2 {
+      font-size: 18px;
+    }
   }
 `;
 
@@ -27,7 +36,7 @@ const Meta = styled.div`
     padding: 10px 14px;
     border-radius: 6px;
     background: white;
-    font-size: 14px;
+    line-height: 143%;
   }
 
   span:first-of-type {
@@ -48,12 +57,21 @@ const labels = {
 };
 
 export function Question({ question, number }: QuestionCardProps) {
+  function getNumPoints() {
+    const mod = question.points % 10;
+    if (mod === 1) return "балл";
+    else if (question.points >= 11 && question.points <= 20) return "баллов";
+    else if (mod > 1 && mod < 5) return "балла";
+    else if (mod > 5 || mod === 0) return "баллов";
+  }
   return (
     <Card>
       <Meta>
         <span>№{number}</span>
         <span>{labels[question.type]}</span>
-        <span>Баллы: {question.points}</span>
+        <span>
+          {question.points} {getNumPoints()}
+        </span>
       </Meta>
 
       <h2>{question.title}</h2>

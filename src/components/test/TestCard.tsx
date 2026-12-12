@@ -192,6 +192,9 @@ export function TestCard({ test }: { test: TestItem }) {
   const handleButton = () => {
     navigate(`/student/tests/${test.id}`);
   };
+
+  const date = new Date(test.deadline).toLocaleDateString("ru-Ru");
+
   function getTextButton(status: TestStatus) {
     const texts = {
       available: "Пройти",
@@ -267,7 +270,7 @@ export function TestCard({ test }: { test: TestItem }) {
               stroke="white"
             />
           </svg>{" "}
-          {test.deadline}
+          {date}
         </Deadline>
         <Timer color={colors.timerColor} bg={colors.timerBg}>
           <svg
