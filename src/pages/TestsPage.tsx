@@ -17,6 +17,7 @@ export function TestsPage() {
     @media (min-width: 768px) {
       grid-template-columns: repeat(2, 1fr);
     }
+    overflow-x: clip;
   `;
 
   return (

@@ -16,7 +16,6 @@ import { ResultPage } from "./pages/ResultPage";
 import { useAuth } from "./hooks/useAuth";
 
 function App() {
-  const { role } = useAuth();
   return (
     <>
       <Routes>
